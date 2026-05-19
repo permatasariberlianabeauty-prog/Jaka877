@@ -1,0 +1,27 @@
+# NOXARA — Apache config
+Options -Indexes
+ServerSignature Off
+
+# Lindungi file sensitif
+<FilesMatch "^(config\.php|functions\.php|fix_db\.php|cron_system\.php)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Cegah akses langsung ke folder includes & config
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|includes)/ - [F,L]
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options SAMEORIGIN
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# PHP error — jangan tampilkan ke user
+php_flag display_errors Off
+php_flag log_errors On
